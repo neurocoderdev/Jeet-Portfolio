@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/accordionbookreader.tsx","./src/components/bookpages.tsx","./src/components/bookshelf3d.tsx","./src/components/bookshelffallback.tsx","./src/components/casestudymodal.tsx","./src/data/portfolio.ts","./src/lib/booktextures.ts","./src/types/page-flip.d.ts"],"version":"5.9.3"}
