@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-yellow: #fbc001;
+  --color-brand-yellow-soft: #ffe27a;
+  --color-obsidian: #0E0E10;
+  --color-charcoal: #141416;
+  --color-gallery-warm: #FAF8F2;
+  --color-gallery-stone: #EFECE3;
+  --color-muted: #66635B;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-bengali: "Noto Sans Bengali", sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: var(--color-charcoal);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Warm architectural gallery surface */
+.studio-gallery-surface {
+  background-color: #FAF8F2;
+  background-image:
+    radial-gradient(rgba(20, 20, 22, 0.05) 0.75px, transparent 0.75px);
+  background-size: 26px 26px;
+}
+
+/* Warm deep charcoal-amber studio backdrop behind the open book (zero blue) */
+.reader-ambient-backdrop {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #3A3114 0%,
+    #1F1C14 52%,
+    #100F0C 100%
+  );
+}
+
+/* Subtle matte paper grain overlay */
+.matte-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Center valley-fold gutter crease for open physical book */
+.book-gutter-left {
+  background: linear-gradient(
+    to left,
+    rgba(10, 10, 12, 0.24) 0%,
+    rgba(10, 10, 12, 0.09) 18%,
+    rgba(10, 10, 12, 0.015) 44%,
+    rgba(10, 10, 12, 0) 100%
+  );
+}
+
+.book-gutter-right {
+  background: linear-gradient(
+    to right,
+    rgba(10, 10, 12, 0.22) 0%,
+    rgba(10, 10, 12, 0.08) 18%,
+    rgba(10, 10, 12, 0.015) 44%,
+    rgba(10, 10, 12, 0) 100%
+  );
+}
+
+/* Layered realistic paper-stack rim on outer book edges */
+.paper-stack-left {
+  background: repeating-linear-gradient(
+    to right,
+    #DAD6CA 0px,
+    #F6F3EB 2px,
+    #E5E1D6 3px
+  );
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.26);
+}
+
+.paper-stack-right {
+  background: repeating-linear-gradient(
+    to left,
+    #DAD6CA 0px,
+    #F6F3EB 2px,
+    #E5E1D6 3px
+  );
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.26);
+}
+
+/* GPU-accelerated 3D page preservation helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Fix upstream page-flip v2.0.7 typo (.sft__wrapper instead of .stf__wrapper)
+   and pin exact coordinate origin so books stay dead-centered on every viewport */
+.stf__wrapper {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  display: block;
+}
+
+.stf__parent {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  transform: translateZ(0);
+  -ms-touch-action: pan-y;
+  touch-action: pan-y;
+}
+
+.stf__block {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  perspective: 2000px;
+}
+
+/* StPageFlip realistic paper book shadows & crisp typography */
+.pf-book-root {
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.56));
+}
+
+.pf-page-item {
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pf-cover-hard {
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.16);
+}
+
+.pf-paper-left {
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset -8px 0 22px rgba(0, 0, 0, 0.06);
+}
+
+.pf-paper-right {
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 8px 0 22px rgba(0, 0, 0, 0.06);
+}
+
+/* Elevated soft shadow beneath open hardcover book */
+.hardcover-shadow {
+  box-shadow:
+    0 34px 72px rgba(0, 0, 0, 0.58),
+    0 12px 26px rgba(0, 0, 0, 0.36);
+}
+
+/* Sleek scrollbar hiding utility */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle paper edge curl shine line */
+.paper-curl-lip-right {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(255, 255, 255, 0.22) 18%,
+    rgba(0, 0, 0, 0.04) 48%,
+    transparent 100%
+  );
+}
+
+.paper-curl-lip-left {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(255, 255, 255, 0.22) 18%,
+    rgba(0, 0, 0, 0.04) 48%,
+    transparent 100%
+  );
+}
